@@ -1,0 +1,234 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap');
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #1a1a2e;
+    color: #1a1018;
+    padding: 0 24px 80px;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-areas:
+        "topo   topo"
+        "form   lista";
+    grid-template-columns: 320px 1fr;
+    gap: 0 28px;
+    align-items: start;
+}
+
+.topo {
+    grid-area: topo;
+    padding: 52px 0 40px;
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+}
+
+.topo h1,
+.topo h2 {
+    font-size: 2.75rem;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.topo::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background-color: rgba(255,255,255,0.2);
+    margin-bottom: 6px;
+}
+
+.formulario {
+    grid-area: form;
+    background-color: #ffffff;
+    border-radius: 22px;
+    padding: 28px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.15);
+    position: sticky;
+    top: 24px;
+}
+
+.lista {
+    grid-area: lista;
+    background-color: #ffffff;
+    border-radius: 22px;
+    padding: 28px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.15);
+}
+
+.formulario h2,
+.lista h2 {
+    font-size: 1.1rem;
+    color: #1a1a2e;
+    margin-bottom: 22px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #dddddd;
+}
+
+form br {
+    display: none;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 10px 13px;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    background-color: #f5f5f5;
+    margin-bottom: 12px;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: #1a1a2e;
+    background-color: #ffffff;
+}
+
+input[type="submit"] {
+    width: 100%;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 8px;
+    background-color: #1a1a2e;
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 4px;
+}
+
+input[type="submit"]:hover {
+    background-color: #2d2d4e;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+}
+
+table th {
+    background-color: #f0f0f0;
+    color: #555555;
+    padding: 9px 12px;
+    text-align: left;
+    font-size: 0.72rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    border-bottom: 2px solid #dddddd;
+}
+
+table td {
+    padding: 11px 12px;
+    border-bottom: 1px solid #eeeeee;
+    vertical-align: middle;
+}
+
+table tr:last-child td {
+    border-bottom: none;
+}
+
+table tr:hover td {
+    background-color: #f9f9f9;
+}
+
+table td:nth-last-child(-n+2) {
+    text-align: center;
+    width: 64px;
+}
+
+a {
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a[href*="editar"] {
+    color: #2d5be3;
+    font-size: 0.8rem;
+    padding: 3px 9px;
+    border-radius: 20px;
+    background-color: #e8eeff;
+}
+
+a[href*="editar"]:hover {
+    background-color: #d0d9ff;
+}
+
+a[href*="excluir"] {
+    color: #cc2222;
+    font-size: 0.8rem;
+    padding: 3px 9px;
+    border-radius: 20px;
+    background-color: #ffeeee;
+}
+
+a[href*="excluir"]:hover {
+    background-color: #ffd9d9;
+}
+
+.mensagem {
+    padding: 11px 14px;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: bold;
+    margin-bottom: 18px;
+    border-left: 3px solid;
+}
+
+.sucesso {
+    background-color: #eaffea;
+    color: #166534;
+    border-color: #16a34a;
+}
+
+.erro {
+    background-color: #ffeeee;
+    color: #991b1b;
+    border-color: #dc2626;
+}
+
+.voltar {
+    margin-top: 18px;
+    text-align: center;
+}
+
+.voltar a {
+    color: #555555;
+    font-size: 0.875rem;
+    font-weight: normal;
+}
+
+.voltar a:hover {
+    color: #1a1a2e;
+}
+
+h3 {
+    color: #888888;
+    font-size: 0.95rem;
+    text-align: center;
+    padding: 20px 0;
+}
+
+@media (max-width: 680px) {
+    .container {
+        grid-template-areas:
+            "topo"
+            "form"
+            "lista";
+        grid-template-columns: 1fr;
+    }
+
+    .formulario {
+        position: static;
+    }
+
+    .topo h1, .topo h2 {
+        font-size: 2rem;
+    }
+}
